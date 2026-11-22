@@ -44,6 +44,8 @@ Please read the full description at [Syllabus website](https://newdoc.nccu.edu.t
 
 [Game 1: Use 3 questions to guess an animal](https://claude.ai/artifact/KXmvSvUhbf45NgiMTjWBCe#slide-ce2bbd3390be), [Interactive Training a Tree model](https://claude.ai/artifact/CDgGDD92Spn3177wiMYL5w)
 
+[Lecture video records](https://www.dropbox.com/scl/fi/1hrjet7ff39f5ukj3kkq2/Trees-models-20261120_093012.mp4?rlkey=ufnrsdhj1g0o7d3ppsialzqlh&st=dhlsvxv2&dl=0)
+
 7. Neural network (NN)
 8. Extension: Text data
 
