@@ -46,7 +46,7 @@ Please read the full description at [Syllabus website](https://newdoc.nccu.edu.t
 
 [Lecture video records](https://www.dropbox.com/scl/fi/1hrjet7ff39f5ukj3kkq2/Trees-models-20261120_093012.mp4?rlkey=ufnrsdhj1g0o7d3ppsialzqlh&st=dhlsvxv2&dl=0)
 
-7. Neural network (NN)
+7. Neural network (NN): [pdf](https://raw.githack.com/diengiau/ml4fin/main/slides/Ch10_Deep_Learning.pdf)
 8. Extension: Text data
 
 ### Recommended textbook:
