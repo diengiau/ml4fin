@@ -1,0 +1,181 @@
+---
+title: "Slide: Text data"
+author: "Richard Dien Giau Bui"
+format: 
+    revealjs:
+        embed-resources: true
+editor: visual
+---
+
+# Introduction
+
+## Text
+
+- Text data is everywhere, and it is often unstructured
+- Text data is often messy, and it is often high-dimensional
+
+## Examples of text data in finance
+
+- Financial news: Yahoo Finance, Bloomberg, Reuters, etc.
+- Financial reports: 10-K, 10-Q, etc.
+- Analyst reports: sell-side and buy-side reports
+- Social media: Twitter, Reddit, etc.
+- Financial blogs and forums: Seeking Alpha, Motley Fool, etc.
+
+## Text data is often unstructured, messy, and high-dimensional
+
+- A financial news article may contain hundreds of words, but only a few of them are relevant to the stock price movement
+- Typos and abbreviations can make it difficult to extract meaningful information from text data
+- A word can have many different meanings depending on the context, which can make it difficult to interpret text data
+- Emojis and special characters can also add noise to text data
+
+## Natural Language Processing (NLP)
+
+- Process and analyze large amounts of natural language data
+- Combine linguistics, computer science, and machine learning to understand and generate human language
+
+## Step-by-step of a text analysis
+
+- Data preparation
+  - Clean text
+  - Text to numeric predictors: bag-of-words (word counts), word-embbedding
+- Use numeric predictors in a ML/DL models
+
+# Clean the text
+
+## Clean text \[1\]
+
+Some important skills/steps include
+
+- Text split: from paragraph to sentences/sentence to words
+  - Paragraph to sentences
+  - Sentences to words or tokens
+- Normalize to lowercases: "One" --\> "one"
+- Remove punctuation: !"#\$%&'()\*+,-./:;\<=\>?\@\[\]\^\_\`{\|}\~
+- Remove rare words (only appear one time in all documents) or words with few characters (such as "a", "b")
+
+## Clean text \[2\]
+
+- Remove stopwords:
+
+![](images/paste-1.png)
+
+- Stem words: Stemming refers to the process of reducing each word to its root or base.
+
+  - For example *fishing*, *fished*, *fisher* all reduce to the stem ***fish***.
+
+## Example 1
+
+``` python
+# list of text documents
+text = ["The quick brown fox jumped over the lazy dog.", "The White Snow run over the forest very quickly to be home."]
+```
+
+## Code 1
+
+``` python
+import string
+import re
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem.porter import PorterStemmer
+
+# split into words
+tokens = word_tokenize(text)
+# convert to lower case
+tokens = [w.lower() for w in tokens]
+# prepare regex for char filtering
+re_punc = re.compile('[%s]' % re.escape(string.punctuation))
+# remove punctuation from each word
+stripped = [re_punc.sub('', w) for w in tokens]
+# remove remaining tokens that are not alphabetic
+words = [word for word in stripped if word.isalpha()]
+# filter out stop words
+stop_words = set(stopwords.words('english'))
+words = [w for w in words if not w in stop_words]
+print(words[:10])
+```
+
+## Code 2
+
+``` python
+# split into words
+tokens = word_tokenize(text)
+
+# stemming of words
+porter = PorterStemmer()
+stemmed = [porter.stem(word) for word in tokens]
+```
+
+# Bag-of-words (BOW)
+
+## Word counts or Bag-of-words
+
+- We can't work directly with text or words in the models
+
+- We need a way to convert text to words
+
+- The most common one is word counts
+
+## Code 3
+
+```{python}
+from sklearn.feature_extraction.text import CountVectorizer
+
+# list of text documents
+text = ["The quick brown fox jumped over the lazy dog."]
+# create the transform
+vectorizer = CountVectorizer()
+# tokenize and build vocab
+vectorizer.fit(text)
+# summarize
+print(vectorizer.vocabulary_)
+# encode document
+vector = vectorizer.transform(text)
+```
+
+## TF-IDF
+
+- One issue with simple counts is that some words like the will appear many times and their large counts will not be very meaningful in the encoded vectors.
+
+- An alternative is to calculate word frequencies, and by far the most popular method is called TF-IDF (Term Frequency - Inverse Document Frequency).
+
+  - Term Frequency: This summarizes how often a given word appears within a document.
+
+  - Inverse Document Frequency: This downscales words that appear a lot across documents.
+
+```{python}
+from sklearn.feature_extraction.text import TfidfVectorizer
+# list of text documents
+text = ["The quick brown fox jumped over the lazy dog.", 
+        "The dog.",
+        "The fox"]
+# create the transform
+vectorizer = TfidfVectorizer()
+# tokenize and build vocab
+vectorizer.fit(text)
+# summarize
+print(vectorizer.vocabulary_)
+print(vectorizer.idf_)
+# encode document
+vector = vectorizer.transform([text[0]])
+# summarize encoded vector
+print(vector.shape)
+print(vector.toarray())
+```
+
+# Example: Predict the sentiment of a text
+
+Now we want to put all steps together to run the whole process.
+
+We'll work with one text data about movies reviews from IMDB collected by Bo Pang and Lillian Lee.
+
+The dataset is comprised of 1,000 positive and 1,000 negative movie reviews drawn from an archive of the rec.arts.movies.reviews newsgroup hosted at IMDB.
+
+## Download the data
+
+You can download the dataset from here: Movie Review Polarity Dataset (review polarity.tar.gz, 3MB). <http://www.cs.cornell.edu/people/pabo/movie-review-data/review_polarity.tar.gz>
+
+After unzipping the file, you will have a directory called `txt sentoken` with two sub- directories containing the text `neg` and `pos` for negative and positive reviews. Reviews are stored one per file with a naming convention from cv000 to cv999 for each of neg and pos. Totally, we have 1,000 negative and 1,000 positive reviews.
+
+Next, import the data to my Colab notebook and we can learn how to .
